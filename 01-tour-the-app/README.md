@@ -153,7 +153,7 @@ The right-hand panel has tabs for the Project's work:
 
 Open **Overview** to find work that needs your attention. Review **Needs input** for decisions, reviews, and permission requests. In the screenshot at the start of this section, the Project started one read-only session, and that session shows under **Done** when it finishes.
 
-Open **Library** to share supporting material. Select **+** (**Add to Library**) (callout 1), then **Add file…** or **Add folder…** (callout 2). Tell Copilot which material to use for the task.
+Open **Library** to share supporting material. Select **+** (**Add to Library**) (callout 1), then **Add file…** or **Add folder…** (callout 2). Tell Copilot which material to use for the task. Library files also appear when you type `@` in the prompt box, so you can mention one by name.
 
 ![Library tab with the Add to Library menu open, showing Add file and Add folder, marked with callouts 1 and 2](assets/app-project-library.webp)
 
