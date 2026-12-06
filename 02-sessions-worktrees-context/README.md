@@ -52,19 +52,19 @@ Because each session has its own worktree, you can run several sessions in paral
 
 ### Where a Session Runs
 
-When you start a session with **+**, the workspace selector below the prompt box lets you choose *where* the work happens. The menu also has **Base branch**, which sets the branch that a new worktree starts from.
+When you start a session with **+**, the environment selector below the prompt box controls *where* the work happens. **Computer** runs the session on your machine. To choose a worktree and branch, select the workspace control next to the repository name (callout 1) to open **Where to work**. The control shows the branch name and, when enabled, **Worktree**. Turn **New worktree** on (callout 2) for a separate folder, or off to use your current checkout. Use **Branch** to choose a branch. For a new worktree, it is the starting branch.
 
-The app remembers your last choice. You chose **Current checkout** in Chapter 00, so switch back now: point to the `copilot-app-for-beginners` project, select **+**, open the workspace selector, and choose **New worktree**. You don't need to submit a prompt; the app keeps the choice. A session that you start with **Create from** (more on that in a moment) always gets a new worktree.
+For the course exercises, make sure **New worktree** is on: point to the `copilot-app-for-beginners` project, select **+**, open **Where to work**, and turn on **New worktree** if it is off. A session that you start with **Create from** (more on that in a moment) always gets a new worktree.
 
-![Where to work menu in the GitHub Copilot app showing New worktree, Current checkout, Cloud, and Base branch](assets/app-where-sessions-run.webp)
+![Where to work menu with callouts for the workspace control and the New worktree switch, which is on](assets/app-where-sessions-run.webp)
 
 The choices trade off speed against isolation:
 
-| Workspace | What it means | Choose it when... |
+| Setting | What it means | Choose it when... |
 |---|---|---|
-| New worktree | The session gets its own folder and branch beside your clone | You want changes, branches, and diffs kept separate from your main checkout (the safe default this course uses) |
-| Current checkout | The session works directly in your existing clone, with no separate folder | You want a quick, low-stakes look and don't mind the session touching your working folder |
-| Cloud | The session runs in a cloud sandbox on GitHub's hosted infrastructure instead of your machine. Cloud sandboxes are in public preview | You want to offload the work or keep your local environment untouched |
+| **New worktree** on | The session gets its own folder and branch | You want changes, branches, and diffs kept separate from your main checkout (the safe default this course uses) |
+| **New worktree** off | The session works directly in your existing clone, with no separate folder | You want a quick, low-stakes look and don't mind the session touching your working folder |
+| **Cloud** environment | The session runs in a cloud sandbox on GitHub's hosted infrastructure instead of your machine. | You want to offload the work or keep your local environment untouched |
 
 > [!TIP]
 > When in doubt, choose a new worktree. It keeps your `main` checkout clean while still running on your machine, which is why the rest of this course leans on worktree-backed sessions.
@@ -195,7 +195,7 @@ Use the two slash commands from [Slash Commands](#slash-commands) to review the 
    /context
    ```
 
-   This opens the usage popup below the prompt box. You can also open it directly by selecting the AI credits icon next to the microphone icon, under the prompt box. Select the **Context** bar to expand its breakdown.
+   This opens the usage popup below the prompt box. You can also open it directly by selecting the AI credits icon below the prompt box. Select the **Context** bar to expand its breakdown.
 
    Context is the content the GitHub Copilot app is using for the current session. Checking it helps you know when a session is getting overloaded before you add more files, issues, or instructions.
 

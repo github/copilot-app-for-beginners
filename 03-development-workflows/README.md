@@ -75,7 +75,7 @@ Attach only the context that helps with the current task. Focused context makes 
 
 </details>
 
-1. Point to the `copilot-app-for-beginners` project in the sidebar and select **+**. Confirm that the workspace selector below the prompt box shows **New worktree**. If it doesn't, open the selector and choose **New worktree**.
+1. Point to the `copilot-app-for-beginners` project in the sidebar and select **+**. Below the prompt box, select the workspace control next to the repository name to open **Where to work**. Make sure **New worktree** is on.
 1. Set the mode to **Interactive**, then submit:
 
    ```text
@@ -248,7 +248,7 @@ The rubber duck agent acts as a constructive critic. It can identify missing evi
    ```
 
 1. In the review panel, select **+**, then **Browser** (if it isn't already open). Enter the **Local** URL shown in the **Terminal** tab and press `Enter`.
-1. In the browser toolbar, select **Pick & Polish**. This is step 1 in the following image.
+1. In the browser toolbar, select **Pick & Polish** (the pointer icon). This is step 1 in the following image.
 1. Move your pointer over the app. Pick & Polish highlights elements as you move across the page.
 1. Select the empty background area of one book card so the whole card is highlighted (step 2 in the image).
 1. An `article.book-card` attachment appears in the prompt box (step 3 in the image), and Pick & Polish turns off.

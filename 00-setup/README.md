@@ -53,9 +53,9 @@ The app opens the **New** view. If it shows a short tip about a new feature, you
 
 1. [Fork the course repository on GitHub][fork-repo-link]. A fork is your own copy of the repository that lives on GitHub.
 
-2. In the Copilot app, select **+** next to **Sessions** (callout 1), then select **Add GitHub repository** (callout 2).
+2. In the Copilot app, select **+** next to **Sessions** (callout 1), then select **Add from GitHub** (callout 2).
 
-    ![Sessions menu with callouts for + and Add GitHub repository](assets/app-add-project.webp)
+    ![Sessions menu with callouts for + and Add from GitHub](assets/app-add-project.webp)
 
 3. Type `copilot-app-for-beginners` in the search box. Select your fork, the result that starts with your GitHub username, not `github/copilot-app-for-beginners`. The app downloads a local copy (clones it) and adds the project to the sidebar.
 
@@ -66,8 +66,8 @@ Select **+** next to **Sessions**, then choose the option that matches what you 
 
 | If you have... | Select |
 |---|---|
-| A local copy of your fork | **Open folder**, then select the folder |
-| Your fork's repository URL | **Clone repository**, paste the URL in **Repository URL**, then select **Clone** |
+| A local copy of your fork | **Add local folder or repository**, then select the folder |
+| Your fork's repository URL | **Add from URL**, paste the URL in **Repository URL**, then select **Clone** |
 
 </details>
 
@@ -80,11 +80,11 @@ Select **+** next to **Sessions**, then choose the option that matches what you 
 
 1. Point to the `copilot-app-for-beginners` project in the sidebar. Select the **+** that appears next to it to start a project session.
 
-1. Select the workspace selector below the prompt box (callout 1), then choose **Current checkout** (callout 2).
+1. Below the prompt box, select the workspace control next to the repository name (callout 1) to open **Where to work**. It shows the branch name and, when enabled, **Worktree**. Turn off **New worktree** (callout 2) if it is on.
 
     This uses the clone already on your machine for setup. You'll learn about the other options in later chapters.
 
-    <img src="assets/app-current-checkout-workspace-selector.webp" alt="Where to work menu with callouts for the workspace selector and Current checkout" width="800" />
+    <img src="assets/app-current-checkout-workspace-selector.webp" alt="Where to work menu with callouts for the workspace control and the New worktree switch, which is off" width="800" />
 
 1. Submit this short prompt to create the session and test it out.
 
@@ -213,7 +213,7 @@ Check:
 
 - You've got access to the repository on GitHub
 - You selected the correct account or organization
-- You tried **Open folder** if the repository is already cloned
+- You tried **Add local folder or repository** if the repository is already cloned
 
 ### A chat cannot explain the repository
 

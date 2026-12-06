@@ -53,7 +53,7 @@ Find both in the **Customize** view in the sidebar. Start with the tools you alr
 
 1. Select **Create from** next to your course project.
 2. Select **Branches**, then `main`, to start a session in a new worktree.
-3. Set the mode to **Interactive**. If an agent picker appears below the prompt box, confirm that it shows **Default agent**, not the read-only explainer agent from Chapter 04.
+3. Set the mode to **Interactive**. If a custom agent appears below the prompt box, select the **X** next to its name to return to the default agent.
 4. Submit:
 
    ```text
@@ -195,7 +195,7 @@ If the plugin no longer supplies the skill, record the exercise as blocked rathe
 
 ### The agent cannot use the integration
 
-If an agent picker appears below the prompt box, confirm that it shows **Default agent**, not the read-only explainer from Chapter 04. Then check **Tool permissions** in the mode menu below the prompt box, and check organization policy. Don't broaden an agent's tools or change policy just to finish the exercise.
+If a custom agent appears below the prompt box, select the **X** next to its name to return to the default agent. Then check **Tool permissions** in the mode menu below the prompt box, and check organization policy. Don't broaden an agent's tools or change policy just to finish the exercise.
 
 </details>
 
