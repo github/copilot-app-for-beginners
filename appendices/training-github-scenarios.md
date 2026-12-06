@@ -26,7 +26,7 @@ If you cannot create issues or pull requests, read the workflows and follow alon
 
 ## Recommended path: Fork, clone, run the setup script
 
-1. Follow [Chapter 00](../00-setup/README.md#connect-to-your-repository) to fork and connect the repository, open a **Current checkout** session, and check your tools and GitHub CLI sign-in in the **Terminal** tab.
+1. Follow [Chapter 00](../00-setup/README.md#connect-to-your-repository) to fork and connect the repository, start a session with **New worktree** off, and check your tools and GitHub CLI sign-in in the **Terminal** tab.
 2. From the root folder of your cloned fork, preview what the setup script will do:
 
    ```bash

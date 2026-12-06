@@ -42,13 +42,13 @@ These features solve different problems. You don't need a custom agent for every
 | One-off prompt | The current conversation | When you send it | Ask a single question about the Book App |
 | Repository instructions | `.github/copilot-instructions.md` | Across tasks in this project | Keep the Book App's stack and behavior unchanged |
 | Skill | `.github/skills/<name>/SKILL.md` | When the task matches its description or you invoke it | Update and apply a book-app review checklist |
-| Custom agent | `.github/agents/<name>.agent.md` | When you select it with `/agent` or the agent picker | Create a read-only book-app explainer |
+| Custom agent | `.github/agents/<name>.agent.md` | When you select it with `/agent` | Create a read-only book-app explainer |
 
 Instructions are the house rules. A skill is the chart for one kind of song. Use a skill when you repeat the same kind of work:
 
 <img src="assets/skill-vs-one-off-prompt.webp" alt="One-off prompt versus skill: a skill is a reusable checklist that lives in the repo and gives the same guidance each time" width="800" />
 
-Find skills in the **Customize** view in the sidebar. Select custom agents with `/agent` or the agent picker in the prompt box.
+Find skills in the **Customize** view in the sidebar. Select custom agents with `/agent`.
 
 > [!TIP]
 > **Optional exploration:** After you complete this chapter's exercises, browse the Awesome Copilot directories for examples of community-created [agents][awesome-agents] and [skills][awesome-skills]. Before you add or use another customization, review the agent's tools or the skill's instructions.
@@ -168,14 +168,14 @@ The agent profile is a Markdown file with YAML frontmatter, like a skill:
 
 | Profile part | Purpose |
 | --- | --- |
-| `name` | Identifies the agent in the agent picker |
+| `name` | Identifies the agent in the agent list |
 | `description` | Describes the agent's purpose |
 | `tools` | Limits the available tools; `read` and `search` allow file inspection without editing or running commands |
 | Markdown below the frontmatter | Defines the agent's behavior and answer format |
 
 ### Exercise: Create a Read-Only Book App Explainer
 
-1. Return to the chapter session in **Interactive** mode. If an agent picker appears below the prompt box, select **Default agent**.
+1. Return to the chapter session in **Interactive** mode. If a custom agent appears below the prompt box, select the **X** next to its name to return to the default agent.
 2. Copy the instruction and the complete Markdown block into one message, then send it:
 
    ```text
@@ -205,11 +205,11 @@ The agent profile is a Markdown file with YAML frontmatter, like a skill:
 1. Inspect the new file in **Changes**. Confirm that `tools` contains only `read` and `search`.
 1. Load the new agent. The app loads custom agents when it starts. Wait for active work in all sessions to finish, then quit the GitHub Copilot app and open it again. Closing the window is not the same as quitting the app. Then select this chapter's session in the sidebar.
 2. Type `/agent` in the prompt box.
-3. Select **book-app-explainer** from the agent list, then send the completed `/agent book-app-explainer` command. Confirm that the agent picker below the prompt box shows `book-app-explainer`. If `/agent` or the agent is still not listed, follow [A changed skill or new agent is missing](#a-changed-skill-or-new-agent-is-missing), then try again.
+3. Select **book-app-explainer** from the agent list, then send the completed `/agent book-app-explainer` command. Confirm that `book-app-explainer` appears below the prompt box. If `/agent` or the agent is still not listed, follow [A changed skill or new agent is missing](#a-changed-skill-or-new-agent-is-missing), then try again.
 
    <img src="assets/app-custom-agent-picker.webp" alt="The /agent suggestions with book-app-explainer highlighted and its read-only description visible" width="800" />
 
-   The screenshot shows the selection before the command is sent, so the agent picker still shows **Default agent**. After you send the command, use the live agent picker as the check: it should show **book-app-explainer**. The agent picker appears below the prompt box only when a custom agent is available.
+   The screenshot shows the selection before the command is sent. After you send the command, the selected agent appears below the prompt box.
 
 1. With the agent selected, submit:
 
@@ -218,7 +218,7 @@ The agent profile is a Markdown file with YAML frontmatter, like a skill:
    ```
 
 1. Compare the answer with `App.tsx`, `ReadingStats.tsx`, and the existing tests. Confirm that the agent did not change files or run commands.
-2. Use `/agent` or the agent picker to return to the default agent before the assignment.
+2. Select the **X** next to `book-app-explainer` below the prompt box to return to the default agent before the assignment.
 
 **Expected Output:** The answer traces `filters` through `filterBooks` to `filteredBooks`, then shows how that list reaches `ReadingStats` and the book cards. It separates test coverage from a suggested manual check. No files change after the profile is created.
 
@@ -255,7 +255,7 @@ Invoke the skill from the `/` menu or name it explicitly. Expand the activity to
 
 ### I cannot find skills or custom agents
 
-Use the **Customize** view in the sidebar. Custom agents are selected with `/agent` or the prompt-box agent picker. Labels and available commands can vary by app version.
+Use the **Customize** view in the sidebar. Select custom agents with `/agent`. Labels and available commands can vary by app version.
 
 ### The custom agent cannot run tests
 

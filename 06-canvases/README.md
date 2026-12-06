@@ -30,7 +30,7 @@ Complete [Chapter 05](../05-mcp-plugins/README.md) so you know how to install an
 
 Prepare a session and confirm that the sample app is ready:
 
-1. Use **Create from** > **Branches** > `main` to start a new worktree session for the course repository. Select **Interactive** mode. If an agent picker appears below the prompt box, select **Default agent**.
+1. Use **Create from** > **Branches** > `main` to start a new worktree session for the course repository. Select **Interactive** mode. If a custom agent appears below the prompt box, select the **X** next to its name to return to the default agent.
 1. In the review panel's **Terminal** tab, run the following commands from the worktree's repository root:
 
     ```bash
@@ -105,7 +105,7 @@ Before building your own canvas, try one from the community. [Awesome GitHub Cop
     - Select **Customize**, then the **Installed** tab. Confirm that the plugin appears under **Plugins**, with its toggle on.
 
 1. Return to the worktree session you prepared in the prerequisites and submit the prompt `Restart canvas extensions`. This will reload the extensions and pick up the newly installed one.
-1. In the review panel, select **+** (**Add tab**), then **Canvas**, and select **Repository Issues Kanban**. If the review panel is hidden, select **View** > **Toggle Panel** first. See the [View menu image in Chapter 00](../00-setup/README.md#check-your-tools-in-terminal). The package is named `accessibility-kanban`, but **Repository Issues Kanban** is the name shown in the app.
+1. In the review panel, select **+** (**Add tab**), then **Canvas**, and select **Repository Issues Kanban**. If the review panel is hidden, select **View** > **Toggle Panel** first. The package is named `accessibility-kanban`, but **Repository Issues Kanban** is the name shown in the app.
 
     ![Review panel + menu with Canvas open and Repository Issues Kanban highlighted](assets/app-open-repo-issues-canvas.webp)
 
@@ -201,13 +201,15 @@ Exercise 2 showed how you and the agent can read and update the same proposal, c
 
     <img src="assets/app-create-canvas-screenshot.webp" alt="Feature Workbench canvas in the side panel with five stages, a feature proposal field, actions, a checklist, and an empty evidence area" width="800" />
 
+    This example shows **Refresh evidence** selected before any check results were recorded.
+
     Confirm that the canvas has:
 
     - Five stages: **Propose**, **Plan**, **Baseline**, **Implement**, and **Validate**
     - One feature proposal field and one **Generate plan** button
     - Eight checklist items
     - Actions for baseline, implementation, browser validation, final checks, and evidence refresh
-    - An empty evidence area before any action runs
+    - An empty evidence area before results are recorded
 
     If one part is wrong, use the matching repair prompt:
 
@@ -264,6 +266,8 @@ Exercise 2 showed how you and the agent can read and update the same proposal, c
 
 1. Select **Run baseline** on the canvas to record the app's state before any change. The action runs in **Autopilot** mode so that the agent does not stop to ask questions. When it ends, the session returns to **Interactive** mode. In the chat, expand the tool calls for this action. Depending on the generated canvas, they show the `npm test -- --run` and `npm run build` output or a check tool's result with the test totals. Confirm that the test total and build result on the canvas match that output.
 
+    If the action reports that the workbench tool needs interactive approval and does not record a baseline, do not select **Implement**. Use the [Markdown fallback](#markdown-fallback) to run the remaining steps manually.
+
     ![Expanded check tool output with 4 total and 4 passed tests, next to the Feature Workbench Baseline evidence of 4/4 tests and a passing build](assets/app-feature-workbench-baseline.webp)
 
     The **Baseline** stage and its two checklist items should show as complete.
@@ -282,13 +286,13 @@ Exercise 2 showed how you and the agent can read and update the same proposal, c
     | You select **Clear filters** | Search, genre, and reading status return to their defaults |
     | Filters have been cleared | **Clear filters** is not visible, and the full book list and statistics return |
 
-    ![Feature Workbench with Browser evidence recorded and Browser validation done, next to Copilot's report of the checks that passed and the checks recorded as notes](assets/app-feature-workbench-browser-validation.webp)
+    ![Feature Workbench with Browser evidence recorded and Browser validation done, next to Copilot's report of the checks that passed and the checks it did not verify](assets/app-feature-workbench-browser-validation.webp)
 
     When you finish the checks, stop the dev server. If the agent started it in the background, select **Background** above the prompt box and stop it. If the agent started it in a **Terminal** tab, close that tab and select **Close terminal**.
 
 1. Select **Run final checks**. Confirm that the tests and build pass, and that the final test total is at least the baseline total. The total can go up if the implementation added tests.
 
-    ![Feature Workbench with all five stages complete, and evidence that shows 4 baseline tests and 14 final tests](assets/app-feature-workbench-validate.webp)
+    ![Feature Workbench with all five stages complete, and evidence that shows 4 baseline tests and 7 final tests](assets/app-feature-workbench-validate.webp)
 
 **Expected Output:** All five stages are complete, and the evidence shows passing baseline and final checks, the browser result, and the changed files. Your test totals and file list can differ from the images, because the agent writes its own tests.
 
@@ -299,7 +303,7 @@ Exercise 2 showed how you and the agent can read and update the same proposal, c
 
 ### Markdown Fallback
 
-If `/create-canvas` is unavailable or the generated canvas still does not work after two focused repairs, keep the same workflow in a Markdown artifact:
+If `/create-canvas` is unavailable, the generated canvas still does not work after two focused repairs, or an action cannot get the required tool approval, keep the same workflow in a Markdown artifact:
 
 ```text
 Create a Markdown artifact named feature-workbench.md. Do not add it to the repository.
@@ -366,7 +370,7 @@ Some generated canvases show an error such as "No correlated agent response was 
 
 ### The session stays in Autopilot mode
 
-Canvas actions run in **Autopilot** mode. If the session does not return to **Interactive** mode after an action, change the mode in the prompt box. To fix the canvas for later actions, use the **An action shows an error after its work is done, or the session stays in Autopilot mode** repair prompt in Exercise 3.
+Canvas actions run in **Autopilot** mode. If the session does not return to **Interactive** mode after an action, use the mode control below the prompt box. To fix the canvas for later actions, use the **An action shows an error after its work is done, or the session stays in Autopilot mode** repair prompt in Exercise 3.
 
 ### More than one Feature Workbench tab opens
 

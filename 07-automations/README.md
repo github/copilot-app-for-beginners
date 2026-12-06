@@ -114,10 +114,11 @@ To create an automation:
 
 1. Open **Automations** in the sidebar.
 1. Select **New automation**.
+1. Select **Create manually**.
 1. Provide a name for the automation: `PR review readiness report`
 1. Change the **Trigger** from **Daily** to **Manual**.
 1. Make sure **Run in the cloud** is off, so the automation runs locally.
-1. Paste the prompt below:
+1. Paste the prompt below into **Instructions for each run**:
 
    ```text
    For each open pull request in this repository, report:
@@ -132,11 +133,12 @@ To create an automation:
 
 1. Below the prompt, use **Select repository** to choose your `copilot-app-for-beginners` repository. The prompt says "this repository", so the automation must target your fork.
 1. In the **Workspace** picker that appears next to the repository, select **Current checkout**. This report only reads data, so each run doesn't need its own new worktree.
+
+   ![Manual automation form with the Manual trigger, Run in the cloud off, the course repository, and Current checkout](assets/app-new-automation.webp)
+
 1. Select the arrow next to **Create**, then select **Create and run**.
 
-   ![New automation form with the Manual trigger, Run in the cloud off, the course repository, Current checkout, and the Create and run option open](assets/app-new-automation.webp)
-
-   **Expected Output:** Your automation should appear under **Your automations** with the **Manual** trigger. The run should start immediately and appear under **Recent runs**.
+   **Expected Output:** Your automation should appear under **Automations** with the **Manual** trigger. The run should start immediately and appear under **Runs**.
 
 1. Wait for the run to complete. The status should change to a success indicator.
 
@@ -179,15 +181,15 @@ The manual report worked. Now make it run every morning so the summary is waitin
    After saving:
 
    - Check the automation card. It should show the **Daily** trigger.
-   - Open the automation and select its name at the top. **Automation details** shows the **Schedule** and the **Next run** time.
-   - The next morning, check **Recent runs** and confirm a new run completed.
+   - Open the automation and select **Daily** to check the scheduled time.
+   - The next morning, check **Runs** and confirm a new run completed.
    - If the summary is too long or noisy, tighten the prompt. For example, limit it to PRs with failing checks, then save again.
 
-   ![Automation details for the PR review readiness report showing Daily at 8:00 AM and its Next run time](assets/app-automation-schedule.webp)
+   ![The PR review readiness report showing a Daily schedule at 8:00 AM](assets/app-automation-schedule.webp)
 
-   This image shows a saved schedule before its first run. Use **Recent runs** to check the results of your own automation.
+   This image shows a saved schedule before its first run. Use **Runs** to check the results of your own automation.
 
-**Expected Output:** The automation card shows the **Daily** trigger, and **Automation details** shows when the next run happens. If the app was running at the scheduled time, the new run appears under **Recent runs** without you selecting **Run**. If the result is noisy, you know where to narrow the prompt.
+**Expected Output:** The automation card shows the **Daily** trigger, and selecting it shows the scheduled time. If the app was running at that time, the new run appears under **Runs** without you selecting **Run automation**. If the result is noisy, you know where to narrow the prompt.
 
 ### Why Schedule Instead of Running Manually?
 
@@ -222,11 +224,11 @@ The current Trigger menu includes these event triggers:
 | **Sub issue added** | A sub-issue is added | Report changes to an issue breakdown |
 | **Workflow** | A GitHub Actions workflow that you name completes (for example, it fails) | Summarize why a CI run failed |
 
-Choose the trigger that matches the event you want the automation to handle. Schedule choices such as **Hourly**, **Daily**, **Weekly**, and **CRON** appear in the same menu. The menu is longer than its window, so scroll it to see every choice. The first screenshot shows the top of the menu, and the second shows the end.
+Choose the trigger that matches the event you want the automation to handle. Schedule choices such as **Hourly**, **Daily**, **Weekly**, and **CRON** appear in the same menu. Depending on your window size, you may need to scroll the menu to see every choice. The first screenshot shows the top of the menu, and the second shows the full list.
 
-<img src="assets/app-automation-new-triggers.webp" alt="Trigger menu in the new-automation form, showing Manual, Hourly, Daily (selected), Weekly, CRON, Issue, Automation failed, Automation completed, Code scanning alert, Dependabot alert, and Discussion comment" width="800" />
+<img src="assets/app-automation-new-triggers.webp" alt="Trigger menu in the new-automation form, showing Manual, Hourly, Daily (selected), Weekly, CRON, Issue, Automation failed, Automation completed, Code scanning alert, Dependabot alert, Discussion comment, Discussion opened, Discussion updated, Pull request, and Secret scanning alert" width="800" />
 
-<img src="assets/app-automation-new-triggers-scrolled.webp" alt="Trigger menu scrolled to the end, showing Automation failed through Workflow, including Pull request, Secret scanning alert, and Sub issue added" width="800" />
+<img src="assets/app-automation-new-triggers-scrolled.webp" alt="Trigger menu showing all schedule and event choices, with Daily selected and Workflow focused" width="800" />
 
 ### Keeping Event Triggers Safe
 
