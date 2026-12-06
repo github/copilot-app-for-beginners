@@ -14,7 +14,7 @@ By the end of this chapter, you'll be able to:
 - Explain how Projects can be used to coordinate work toward an ongoing goal
 - Explain the session modes: Interactive, Plan, and Autopilot
 - Select a model and reasoning effort based on task complexity
-- Use prompt history to reuse and search previous prompts
+- Use prompt history to reuse previous prompts
 - Retry a response with a different model or reasoning effort
 - Try voice dictation (optional)
 
@@ -47,6 +47,9 @@ Keep VS Code, Visual Studio, JetBrains, or your usual editor for deep editing. F
 ## Tour the App
 
 Open the GitHub Copilot app and notice these areas in the sidebar:
+
+> [!NOTE]
+> If **Issues** or **Dashboards** is not in the sidebar, open **More** or use **Edit sidebar** to show it.
 
 ### New
 
@@ -199,7 +202,7 @@ Chat sessions help you learn and brainstorm without starting a branch. They are 
 
 ### Project Sessions
 
-Use a project session when the agent needs repository context, needs to change code, or must create an artifact such as a pull request. Most project sessions should use a **New worktree**. Separate worktrees let agents work at the same time without changing the same working copy. The Chapter 00 setup session is an intentional exception because you selected **Current checkout** for the one-time setup. The app remembers that choice for the next session you start with **+**, so you will switch back to **New worktree** in Chapter 02.
+Use a project session when the agent needs repository context, needs to change code, or must create an artifact such as a pull request. Most project sessions should use a **New worktree**. Separate worktrees let agents work at the same time without changing the same working copy. The Chapter 00 setup session is an intentional exception because you turned **New worktree** off for the one-time setup. In Chapter 02, you'll check that it is on.
 
 Return to the project session you created earlier. It is listed under `copilot-app-for-beginners` in the sidebar. Submit this prompt:
 
@@ -289,7 +292,7 @@ If the agent's response doesn't work for you, you can retry it with a different 
 
 You'll spend most of your time typing prompts in the composer box below the session. A few helpful shortcuts and features make prompt writing easier:
 
-- **Prompt history**: Press **Ctrl+R** (or **Cmd+R** on macOS) to see your recent prompts across all sessions. You can search through them and reuse a prompt by selecting it. This saves time when you run similar work regularly.
+- **Prompt history**: In the prompt box, press the **Up Arrow** key to recall a previous prompt. Use the **Down Arrow** key to move toward newer prompts and return to your draft.
 - **Attach context**: Type `@` to attach files and folders, `#` to attach issues and pull requests, and `/` to run commands. Chapter 02 covers context in detail.
 
 ## Settings
