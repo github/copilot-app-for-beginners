@@ -81,8 +81,9 @@ consistent on-screen size, see below), `--color "#d1242f"` (GitHub danger red),
      --image <path> --x <N> --y <N> --number <N>
    ```
 
-3. **Verify by viewing the preview.** Open the printed `PREVIEW` PNG with the image
-   view tool and confirm the circle sits where the caller wanted. Note: macOS
+3. **Verify the placement.** View the printed `PREVIEW` PNG when rendering
+   succeeds; otherwise open the generated SVG. Confirm the circle sits where the
+   caller wanted. Note: macOS
    `qlmanage` pads the preview to a square canvas — only the top strip (the image's
    real height) is the actual image; the white area below is padding, not output.
 
