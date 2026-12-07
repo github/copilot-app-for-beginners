@@ -69,8 +69,9 @@ consistent on-screen size, see below), `--color "#d1242f"` (GitHub danger red),
      --image <path> --number 1 --grid
    ```
 
-   View the printed `GRID_PREVIEW` PNG, read the green (X) and magenta (Y) labels
-   to pick the target pixel, then continue. Coordinates are in the image's native
+   View `GRID_PREVIEW` when rendering succeeds; otherwise open the printed
+   `GRID_SVG`. Read the green (X) and magenta (Y) labels to choose the target pixel.
+   Coordinates are in the image's native
    pixel space (the SVG `viewBox` equals the image's pixel dimensions).
 
 2. **Generate the badged SVG** with the chosen `--x`, `--y`, and `--number`:
