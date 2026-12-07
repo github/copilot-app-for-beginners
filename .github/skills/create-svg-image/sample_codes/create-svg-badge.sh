@@ -26,9 +26,9 @@
 #   --text-color HEX Number color (default: #ffffff).
 #   --width N        Override image width if auto-detection fails.
 #   --height N       Override image height if auto-detection fails.
-#   --grid           Don't write the final file. Instead render a coordinate-grid
-#                    preview so you can read off the right --x/--y, then re-run
-#                    without --grid. (Preview only; nothing is written to the repo.)
+#   --grid           Skip the final badged SVG and write a coordinate-grid
+#                    preview under ${TMPDIR:-/tmp}/create-svg-badge; a PNG is
+#                    rendered when possible. Keep TMPDIR outside the repo.
 #   --no-preview     Skip rendering the verification PNG preview.
 #
 # Output:
