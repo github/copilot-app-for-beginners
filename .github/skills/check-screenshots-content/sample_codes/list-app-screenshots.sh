@@ -2,7 +2,8 @@
 # list-app-screenshots.sh
 #
 # Discover app screenshots (files named "app-*" inside any assets/ folder) and
-# convert each to a PNG the agent's image view tool can load reliably. Some
+# attempt to convert non-PNG inputs with sips. Conversion failures are warned
+# and omitted from the viewable listing. Some
 # .webp captures fail to load directly, so a PNG copy is written to a temp dir.
 #
 # Usage:
