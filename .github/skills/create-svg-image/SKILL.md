@@ -120,7 +120,8 @@ consistent on-screen size, see below), `--color "#d1242f"` (GitHub danger red),
 
 ## Safety and Notes
 
-- Renders previews to a temp dir (`$TMPDIR/create-svg-badge`), never into the repo.
+- Grid and PNG previews use `${TMPDIR:-/tmp}/create-svg-badge`; keep `TMPDIR`
+  outside the repository to keep those generated files out of the checkout.
 - `--grid` writes nothing to the repo; it is purely a coordinate-finding preview.
 - Screenshots may contain account names, private repo names, or paths — describe
   the UI generically and don't surface private data when reporting placement.
