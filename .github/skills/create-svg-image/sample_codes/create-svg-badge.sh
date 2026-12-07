@@ -11,7 +11,7 @@
 #   the raster as a data: URI inside the SVG is what makes the photo show up on a
 #   GitHub README. The badge stays editable as plain SVG markup.
 #
-# Required inputs:
+# Required inputs: --image and --number; add --x and --y outside --grid mode.
 #   --image PATH     Source raster image to badge (.webp, .png, .jpg/.jpeg).
 #   --x N            Circle center X, in the image's native pixel coordinates.
 #   --y N            Circle center Y, in the image's native pixel coordinates.
@@ -26,18 +26,18 @@
 #   --text-color HEX Number color (default: #ffffff).
 #   --width N        Override image width if auto-detection fails.
 #   --height N       Override image height if auto-detection fails.
-#   --grid           Don't write the final file. Instead render a coordinate-grid
-#                    preview so you can read off the right --x/--y, then re-run
-#                    without --grid. (Preview only; nothing is written to the repo.)
+#   --grid           Skip the final badged SVG and write a coordinate-grid
+#                    preview under ${TMPDIR:-/tmp}/create-svg-badge; a PNG is
+#                    rendered when possible. Keep TMPDIR outside the repo.
 #   --no-preview     Skip rendering the verification PNG preview.
 #
 # Output:
-#   Prints the path to the written SVG and, when a renderer is available, the path
-#   to a PNG preview (in a temp dir) you can open/view to verify placement.
+#   Normal generation prints the final SVG path and, when previews are enabled
+#   and rendering succeeds, a PNG path. Grid mode prints GRID_PREVIEW or GRID_SVG.
 #
 # Usage examples:
-#   # 1) Find coordinates first (preview only, writes nothing to the repo):
-#   bash create-svg-badge.sh --image chap/assets/app-foo.webp --x 0 --y 0 --number 1 --grid
+#   # 1) Find coordinates first (preview only; no final badged SVG):
+#   bash create-svg-badge.sh --image chap/assets/app-foo.webp --number 1 --grid
 #
 #   # 2) Generate the badged SVG once you know where the circle goes:
 #   bash create-svg-badge.sh --image chap/assets/app-foo.webp --x 710 --y 72 --number 1
@@ -146,7 +146,7 @@ render_preview() {
   return 2
 }
 
-# --- Grid mode: preview coordinates, write nothing to the repo ---------------
+# --- Grid mode: coordinate preview in the preview directory ------------------
 if [ "$GRID" -eq 1 ]; then
   grid_svg="$TMPDIR_OUT/grid.svg"
   {

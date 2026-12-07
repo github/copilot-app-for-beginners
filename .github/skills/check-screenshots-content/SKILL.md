@@ -56,9 +56,9 @@ map needs a refresh.
 
 ## Workflow
 
-1. **Discover and prepare the images.** Run the helper, which lists every
-   `app-*` screenshot and writes a PNG copy you can load (some `.webp` files do
-   not load directly in the image view tool):
+1. **Discover and prepare the images.** Run the helper and check its conversion
+   warnings: it lists viewable `app-*` screenshots and skips non-PNG files whose
+   `sips` conversion fails.
 
    ```bash
    bash .github/skills/check-screenshots-content/sample_codes/list-app-screenshots.sh

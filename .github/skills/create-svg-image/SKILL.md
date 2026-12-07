@@ -41,14 +41,15 @@ longer editable text — prefer the SVG.)
 [`sample_codes/create-svg-badge.sh`](sample_codes/create-svg-badge.sh) does the
 whole job: detects the image size and mime type, base64-encodes the raster, writes
 the SVG, validates it with `xmllint` when available, and renders a PNG preview
-when a renderer is available and previews are enabled.
+when a renderer is available, previews are enabled, and rendering succeeds.
 
 ```bash
 # Required: --image, --x, --y, --number
 bash .github/skills/create-svg-image/sample_codes/create-svg-badge.sh \
   --image 02-sessions-worktrees-context/assets/app-create-from-icon.webp \
   --x 710 --y 72 --number 1
-# -> writes assets/app-create-from-icon-step1.svg and prints a PREVIEW png path
+# -> writes 02-sessions-worktrees-context/assets/app-create-from-icon-step1.svg
+#    and prints a PREVIEW PNG path when rendering succeeds
 ```
 
 Useful options: `--radius` (defaults to ~2.5% of the image width so badges stay a
@@ -59,16 +60,18 @@ consistent on-screen size, see below), `--color "#d1242f"` (GitHub danger red),
 
 1. **Find the circle coordinates** if the caller gave an approximate spot ("left of
    the Create from icon") rather than exact pixels. Run the script in `--grid`
-   mode, which overlays a labeled coordinate grid on the image and renders a
-   preview **without writing anything to the repo**:
+   mode to overlay a labeled coordinate grid; it writes preview files in the
+   configured preview directory and renders a PNG when possible, without writing
+   the final badged SVG:
 
    ```bash
    bash .github/skills/create-svg-image/sample_codes/create-svg-badge.sh \
      --image <path> --number 1 --grid
    ```
 
-   View the printed `GRID_PREVIEW` PNG, read the green (X) and magenta (Y) labels
-   to pick the target pixel, then continue. Coordinates are in the image's native
+   View `GRID_PREVIEW` when rendering succeeds; otherwise open the printed
+   `GRID_SVG`. Read the green (X) and magenta (Y) labels to choose the target pixel.
+   Coordinates are in the image's native
    pixel space (the SVG `viewBox` equals the image's pixel dimensions).
 
 2. **Generate the badged SVG** with the chosen `--x`, `--y`, and `--number`:
@@ -78,8 +81,9 @@ consistent on-screen size, see below), `--color "#d1242f"` (GitHub danger red),
      --image <path> --x <N> --y <N> --number <N>
    ```
 
-3. **Verify by viewing the preview.** Open the printed `PREVIEW` PNG with the image
-   view tool and confirm the circle sits where the caller wanted. Note: macOS
+3. **Verify the placement.** View the printed `PREVIEW` PNG when rendering
+   succeeds; otherwise open the generated SVG. Confirm the circle sits where the
+   caller wanted. Note: macOS
    `qlmanage` pads the preview to a square canvas — only the top strip (the image's
    real height) is the actual image; the white area below is padding, not output.
 
@@ -116,8 +120,8 @@ consistent on-screen size, see below), `--color "#d1242f"` (GitHub danger red),
 
 ## Safety and Notes
 
-- Renders previews to a temp dir (`$TMPDIR/create-svg-badge`), never into the repo.
-- `--grid` writes nothing to the repo; it is purely a coordinate-finding preview.
+- Grid and PNG previews use `${TMPDIR:-/tmp}/create-svg-badge`; keep `TMPDIR`
+  outside the repository to keep those generated files out of the checkout.
 - Screenshots may contain account names, private repo names, or paths — describe
   the UI generically and don't surface private data when reporting placement.
 
