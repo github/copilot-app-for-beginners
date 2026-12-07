@@ -146,7 +146,7 @@ render_preview() {
   return 2
 }
 
-# --- Grid mode: preview coordinates, write nothing to the repo ---------------
+# --- Grid mode: coordinate preview in the preview directory ------------------
 if [ "$GRID" -eq 1 ]; then
   grid_svg="$TMPDIR_OUT/grid.svg"
   {
