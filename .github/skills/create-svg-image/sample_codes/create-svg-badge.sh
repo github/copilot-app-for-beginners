@@ -36,8 +36,8 @@
 #   and rendering succeeds, a PNG path. Grid mode prints GRID_PREVIEW or GRID_SVG.
 #
 # Usage examples:
-#   # 1) Find coordinates first (preview only, writes nothing to the repo):
-#   bash create-svg-badge.sh --image chap/assets/app-foo.webp --x 0 --y 0 --number 1 --grid
+#   # 1) Find coordinates first (preview only; no final badged SVG):
+#   bash create-svg-badge.sh --image chap/assets/app-foo.webp --number 1 --grid
 #
 #   # 2) Generate the badged SVG once you know where the circle goes:
 #   bash create-svg-badge.sh --image chap/assets/app-foo.webp --x 710 --y 72 --number 1
