@@ -11,7 +11,7 @@
 #   the raster as a data: URI inside the SVG is what makes the photo show up on a
 #   GitHub README. The badge stays editable as plain SVG markup.
 #
-# Required inputs:
+# Required inputs: --image and --number; add --x and --y outside --grid mode.
 #   --image PATH     Source raster image to badge (.webp, .png, .jpg/.jpeg).
 #   --x N            Circle center X, in the image's native pixel coordinates.
 #   --y N            Circle center Y, in the image's native pixel coordinates.
