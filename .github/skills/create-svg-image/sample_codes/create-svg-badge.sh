@@ -32,8 +32,8 @@
 #   --no-preview     Skip rendering the verification PNG preview.
 #
 # Output:
-#   Prints the path to the written SVG and, when a renderer is available, the path
-#   to a PNG preview (in a temp dir) you can open/view to verify placement.
+#   Normal generation prints the final SVG path and, when previews are enabled
+#   and rendering succeeds, a PNG path. Grid mode prints GRID_PREVIEW or GRID_SVG.
 #
 # Usage examples:
 #   # 1) Find coordinates first (preview only, writes nothing to the repo):
