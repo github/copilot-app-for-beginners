@@ -14,7 +14,6 @@ Use this skill to review changes in `samples/book-app-web`.
 3. Check that the app builds with `npm run build`.
 4. Review accessibility for labels, region names, keyboard-friendly controls, and useful empty states.
 5. Review responsive behavior for the filter row, stats cards, and book card grid.
-6. Keep changes small enough for a beginner to understand in a course chapter.
 
 ## Preferred feedback style
 
