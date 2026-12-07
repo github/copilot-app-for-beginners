@@ -60,8 +60,9 @@ consistent on-screen size, see below), `--color "#d1242f"` (GitHub danger red),
 
 1. **Find the circle coordinates** if the caller gave an approximate spot ("left of
    the Create from icon") rather than exact pixels. Run the script in `--grid`
-   mode, which overlays a labeled coordinate grid on the image and renders a
-   preview **without writing anything to the repo**:
+   mode to overlay a labeled coordinate grid; it writes preview files in the
+   configured preview directory and renders a PNG when possible, without writing
+   the final badged SVG:
 
    ```bash
    bash .github/skills/create-svg-image/sample_codes/create-svg-badge.sh \
