@@ -16,8 +16,9 @@ mcp-scripts:
   fetch-traffic:
     description: "Fetch the last 14 days of traffic views for this repository from the GitHub API. Returns JSON with a views array containing timestamp, count, and uniques per day."
     run: |
-      gh api repos/$GITHUB_REPOSITORY/traffic/views
+      gh api "repos/$GITHUB_REPOSITORY/traffic/views"
     env:
+      GITHUB_REPOSITORY: "${{ github.repository }}"
       GH_TOKEN: "${{ secrets.GH_AW_GITHUB_TOKEN }}"
 safe-outputs:
   allowed-domains:
