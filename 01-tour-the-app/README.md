@@ -53,7 +53,7 @@ Open the GitHub Copilot app and notice these areas in the sidebar:
 
 ### New
 
-This is the landing view. You can start a chat without a project, select a connected project for a project session, choose a mode and model, or start from one of the suggested prompts.
+This is the landing view. You can start a chat without a project, or select a connected project for a project session. Choose a mode and model, then type your first prompt in the box.
 
 ![New view](assets/app-new-page.webp)
 

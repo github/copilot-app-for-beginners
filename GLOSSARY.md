@@ -72,7 +72,7 @@ A tool server that uses Model Context Protocol to connect Copilot to external to
 
 ## New
 
-The app's landing view in the sidebar. Start a chat without a project, select a connected project for a project session, choose a mode and model, or start from a suggested prompt.
+The app's landing view in the sidebar. Start a chat without a project, or select a connected project for a project session. Choose a mode and model, then type your first prompt.
 
 ## Outer loop
 
