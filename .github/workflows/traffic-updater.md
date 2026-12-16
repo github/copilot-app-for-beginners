@@ -66,20 +66,22 @@ Also exclude **today's date** since the day is not yet complete and the numbers 
 
 Format each kept date as `"MM/DD"` (zero-padded month and day, no year).
 
-If there are no new dates to add, stop here and report that no new data is available.
+If there are no new dates to add, call the `noop` safe output to report that no new data is available, then stop.
 
 ## Step 4 — Append new rows
 
-Append the new rows to the end of each file, keeping the existing data intact:
+Use the `edit` tool to append the new rows to the end of each file. Keep all existing rows intact:
 
 - **`.github/uvs.csv`** — append `"MM/DD",{uniques}` for each new day
 - **`.github/views.csv`** — append `"MM/DD",{count}` for each new day
 
-Rows should be in chronological order (earliest date first).
+Update both files with the same dates, in chronological order (earliest date first). Do not use Bash or Git to edit files, create branches, commit, or push.
 
 ## Step 5 — Open a pull request
 
-Create a pull request targeting the `main` branch. The PR title should summarize the date range, e.g.:
+After editing both files, call the `create_pull_request` safe output. It creates the commit and opens a pull request targeting the `main` branch. Do not use Git or `gh pr create` to publish the changes.
+
+The PR title should summarize the date range, e.g.:
 
 > Add traffic data for week of MM/DD – MM/DD
 
