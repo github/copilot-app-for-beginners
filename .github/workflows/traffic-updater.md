@@ -75,11 +75,21 @@ Use the `edit` tool to append the new rows to the end of each file. Keep all exi
 - **`.github/uvs.csv`** — append `"MM/DD",{uniques}` for each new day
 - **`.github/views.csv`** — append `"MM/DD",{count}` for each new day
 
-Update both files with the same dates, in chronological order (earliest date first). Do not use Bash or Git to edit files, create branches, commit, or push.
+Update both files with the same dates, in chronological order (earliest date first). Do not use Bash to edit the files.
 
-## Step 5 — Open a pull request
+## Step 5 — Commit the changes
 
-After editing both files, call the `create_pull_request` safe output. It creates the commit and opens a pull request targeting the `main` branch. Do not use Git or `gh pr create` to publish the changes.
+`create_pull_request` publishes only committed changes. Run these Git commands exactly as shown, one command per Bash call. Do not add options such as `-c`, `-C`, or `--no-pager`, do not prefix them with `cd`, and do not chain them with `&&`, `||`, or `;`. The workflow already sets the Git identity, and other Git forms are blocked.
+
+1. `git checkout -b traffic-data-MM-DD-to-MM-DD` (use the first and last new dates)
+2. `git add .github/uvs.csv .github/views.csv`
+3. `git commit -m "Add traffic data for MM/DD – MM/DD"`
+
+Do not push and do not use `gh pr create`.
+
+## Step 6 — Open a pull request
+
+Call the `create_pull_request` safe output to open a pull request targeting the `main` branch.
 
 The PR title should summarize the date range, e.g.:
 
