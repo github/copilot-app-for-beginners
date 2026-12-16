@@ -105,7 +105,7 @@ Before building your own canvas, try one from the community. [Awesome GitHub Cop
     - Select **Customize**, then the **Installed** tab. Confirm that the plugin appears under **Plugins**, with its toggle on.
 
 1. Return to the worktree session you prepared in the prerequisites and submit the prompt `Restart canvas extensions`. This will reload the extensions and pick up the newly installed one.
-1. In the review panel, select **+** (**Add tab**), then **Canvas**, and select **Repository Issues Kanban**. If the review panel is hidden, select **View** > **Toggle Panel** first. The package is named `accessibility-kanban`, but **Repository Issues Kanban** is the name shown in the app.
+1. In the review panel, select **+** (**Add tab**), then **Canvas**, and select **Repository Issues Kanban**. If the review panel is hidden, select **View** > **Toggle Panel** first. The package is named `accessibility-kanban`, but **Repository Issues Kanban** is the name shown in the app. The **Canvas** menu also offers **Create a canvas** and **Discover more canvases** if you want to build or browse canvases from there.
 
     ![Review panel + menu with Canvas open and Repository Issues Kanban highlighted](assets/app-open-repo-issues-canvas.webp)
 

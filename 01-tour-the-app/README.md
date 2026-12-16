@@ -336,6 +336,8 @@ Go back to the GitHub Copilot app's **Settings** dialog. Select **Voice dictatio
 4. Exit the **Settings** dialog and return to the main app window.
 5. Start a new chat (select **+** next to **Sessions**, then **Chat**) and test voice dictation by using the keyboard shortcut.
 
+While you dictate, select **Stop** to end recording and keep what you said in the prompt. On macOS and Windows, you can also turn on **Pause media during voice dictation** in the same **Voice dictation** settings so playing music or video pauses while you speak.
+
 </details>
 
 ---
