@@ -38,6 +38,7 @@ Related chapter: [02 Sessions, Worktrees, and Context](../02-sessions-worktrees-
 | Two sessions conflict | They edited the same files or shared resources | Pause one session, compare diffs, and decide which branch is the source of truth |
 | Web server fails to start | Port already in use | Stop the unused server or run the second session on another port, such as `5174` |
 | Session differs from main checkout | Dependencies, branch contents, environment, or generated files differ | Run install and validation commands in the session worktree |
+| Session shows a rate-limit countdown | A temporary rate limit was reached | Wait for the countdown. The session resumes automatically when the limit resets. Use the retry or cancel option in the session if you don't want to wait |
 | Context is noisy | Too many files or broad prompts | Use focused `@` file or folder references and smaller tasks |
 | Responses include too much unrelated detail | App-wide instructions or context are noisy | Keep **Settings → Sessions** app instructions short and attach only relevant files |
 | Branch names are hard to recognize | Branch prefix is not configured | Set a project or app branch prefix that identifies GitHub Copilot app sessions |
