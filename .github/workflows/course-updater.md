@@ -73,6 +73,8 @@ If updates are needed, make a decision on which chapter(s) need to be updated.
 
 If the new information can be added to existing chapter(s), edit those chapters to include refinements, new sections, or updated information as needed. Remember that this course targets beginners, so ensure that any new content is explained clearly and simply, with examples if possible. Do not remove or invalidate existing screenshots unless the change makes them clearly incorrect.
 
+Never put specific app version numbers or release names (for example, "v1.8.0", "version 1.7", or "starting in 1.8") in the course content. Versions change constantly, so the text would become outdated. Describe the feature as it works now. If availability can differ, use general wording such as "depending on your app version".
+
 ## Step 5 — Open a pull request
 
 Create a pull request with your changes, using the `main` branch as the base branch. The PR title should summarize what was updated (e.g., "Document the new canvas templates picker"). The PR body should list:
@@ -83,4 +85,4 @@ Create a pull request with your changes, using the `main` branch as the base bra
 
 The PR should target the `main` branch and include the labels `automated-update` and `copilot-app-updates`.
 
-Match each feature to the version in its changelog heading and release record. Do not assign a feature to a different release.
+In the PR body (not the course content), match each feature to the version in its changelog heading and release record. Do not assign a feature to a different release.
