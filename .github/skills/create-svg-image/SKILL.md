@@ -60,8 +60,8 @@ Useful options: `--radius` (defaults to rounded 2.5% of the image width with a
 
 1. **Find the circle coordinates** if the caller gave an approximate spot ("left of
    the Create from icon") rather than exact pixels. Run the script in `--grid`
-   mode, which overlays a labeled coordinate grid on the image and renders a
-   preview **without writing anything to the repo**:
+   mode to overlay a labeled coordinate grid without writing the final SVG;
+   keep `TMPDIR` outside the repo so its preview files also stay outside it:
 
    ```bash
    bash .github/skills/create-svg-image/sample_codes/create-svg-badge.sh \
