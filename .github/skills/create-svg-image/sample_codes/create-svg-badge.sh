@@ -19,9 +19,8 @@
 #
 # Optional:
 #   --out PATH       Output .svg path (default: <image-dir>/<stem>-step<number>.svg).
-#   --radius N       Circle radius in px. Default scales to ~2.5% of the image
-#                    width so badges look the same size across screenshots
-#                    (e.g. 24px @936px wide, 56px @2240px wide).
+#   --radius N       Circle radius in px. Default is rounded from 2.5% of the
+#                    image width, with a 12px minimum.
 #   --color HEX      Circle fill color (default: #d1242f, GitHub danger red).
 #   --text-color HEX Number color (default: #ffffff).
 #   --width N        Override image width if auto-detection fails.
