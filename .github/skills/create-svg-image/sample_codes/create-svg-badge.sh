@@ -26,8 +26,8 @@
 #   --width N        Override image width if auto-detection fails.
 #   --height N       Override image height if auto-detection fails.
 #   --grid           Don't write the final file. Instead render a coordinate-grid
-#                    preview so you can read off the right --x/--y, then re-run
-#                    without --grid. (Preview only; nothing is written to the repo.)
+#                    preview so you can choose --x/--y, then re-run without --grid.
+#                    Keep TMPDIR outside the repo to keep preview files out.
 #   --no-preview     Skip rendering the verification PNG preview.
 #
 # Output:
