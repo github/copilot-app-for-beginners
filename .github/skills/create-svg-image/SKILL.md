@@ -68,8 +68,9 @@ Useful options: `--radius` (defaults to rounded 2.5% of the image width with a
      --image <path> --number 1 --grid
    ```
 
-   View the printed `GRID_PREVIEW` PNG, read the green (X) and magenta (Y) labels
-   to pick the target pixel, then continue. Coordinates are in the image's native
+   View the printed `GRID_PREVIEW` PNG, or open `GRID_SVG` when only that path
+   is printed. Read the green (X) and magenta (Y) labels to pick the target pixel,
+   then continue. Coordinates are in the image's native
    pixel space (the SVG `viewBox` equals the image's pixel dimensions).
 
 2. **Generate the badged SVG** with the chosen `--x`, `--y`, and `--number`:
