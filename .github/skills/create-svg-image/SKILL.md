@@ -52,9 +52,9 @@ bash .github/skills/create-svg-image/sample_codes/create-svg-badge.sh \
 # -> prints a PREVIEW PNG path when rendering succeeds
 ```
 
-Useful options: `--radius` (defaults to ~2.5% of the image width so badges stay a
-consistent on-screen size, see below), `--color "#d1242f"` (GitHub danger red),
-`--out PATH`, `--grid` (coordinate finder, below), `--no-preview`.
+Useful options: `--radius` (defaults to rounded 2.5% of the image width with a
+12px minimum, see below), `--color "#d1242f"` (GitHub danger red), `--out PATH`,
+`--grid` (coordinate finder, below), `--no-preview`.
 
 ## Workflow
 
