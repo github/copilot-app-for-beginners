@@ -107,13 +107,10 @@ Useful options: `--radius` (defaults to rounded 2.5% of the image width with a
   input even though the README now points at the `.svg`.
 - Default badge style: solid GitHub danger red `#d1242f`, white number, thin white
   outline so it reads on light or dark screenshots.
-- **Keep the badge diameter consistent across every generated SVG.** The radius
-  defaults to **~2.5% of the image width** (the white outline and number scale with
-  it). Because GitHub scales each screenshot to the README column width, this makes
-  every badge render at the same apparent size regardless of the capture's
-  resolution. This is why a `radius 24` badge on a 936px-wide capture and a
-  `radius 56` badge on a 2240px-wide capture look identical. Only pass `--radius`
-  for a deliberate one-off; otherwise let the default keep things uniform.
+- **Keep the badge diameter consistent across generated SVGs.** The default
+  radius is rounded from **2.5% of the image width**, with a **12px minimum**;
+  images narrower than 480px do not scale proportionally. Only pass `--radius`
+  for a deliberate one-off; otherwise use the default.
 - One circle per file matches the required inputs (image + one location + one
   number). For a multi-step figure, either generate separate `-step1`, `-step2`
   files or hand-add extra `<circle>`/`<text>` pairs to the SVG.
