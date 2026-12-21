@@ -80,10 +80,12 @@ Useful options: `--radius` (defaults to rounded 2.5% of the image width with a
      --image <path> --x <N> --y <N> --number <N>
    ```
 
-3. **Verify by viewing the preview.** Open the printed `PREVIEW` PNG with the image
-   view tool and confirm the circle sits where the caller wanted. Note: macOS
-   `qlmanage` pads the preview to a square canvas — only the top strip (the image's
-   real height) is the actual image; the white area below is padding, not output.
+3. **Verify by viewing the preview.** When a PNG path is printed as `PREVIEW`,
+   open it with the image view tool and confirm the circle sits where the caller
+   wanted. If no PNG path is printed, placement has not been visually verified.
+   Note: macOS `qlmanage` pads the preview to a square canvas — only the top strip
+   (the image's real height) is the actual image; the white area below is padding,
+   not output.
 
 4. **Adjust if needed.** Nudge by re-running with new values: smaller `--x` moves
    the circle left, larger `--x` right; `--y` moves it up/down; `--radius` resizes
