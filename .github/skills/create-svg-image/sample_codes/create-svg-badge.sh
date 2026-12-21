@@ -31,8 +31,8 @@
 #   --no-preview     Skip rendering the verification PNG preview.
 #
 # Output:
-#   Prints the path to the written SVG and, when a renderer is available, the path
-#   to a PNG preview (in a temp dir) you can open/view to verify placement.
+#   Prints the path to the written SVG and, when previews are enabled and rendering
+#   succeeds, the path to a PNG preview (in a temp dir) to verify placement.
 #
 # Usage examples:
 #   # 1) Find coordinates first (preview only, writes nothing to the repo):
