@@ -114,9 +114,8 @@ fi
 
 # --- Default radius scales with image width ----------------------------------
 # Badges should render at a consistent on-screen size no matter the screenshot
-# resolution. README images are scaled to the column width, so anchoring the
-# radius to 2.5% of the image width keeps every badge visually the same diameter
-# (e.g. 24px on a 936px-wide capture, 56px on a 2240px-wide capture). Override
+# resolution. The default radius is rounded from 2.5% of image width with a
+# 12px minimum, so widths below 480px do not scale proportionally. Override
 # with --radius for a one-off.
 if [ -z "$RADIUS" ]; then
   RADIUS="$(awk "BEGIN{r=$WIDTH*0.025; if(r<12)r=12; printf \"%d\", r+0.5}")"
