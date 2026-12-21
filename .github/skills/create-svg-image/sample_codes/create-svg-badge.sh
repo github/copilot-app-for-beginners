@@ -19,24 +19,23 @@
 #
 # Optional:
 #   --out PATH       Output .svg path (default: <image-dir>/<stem>-step<number>.svg).
-#   --radius N       Circle radius in px. Default scales to ~2.5% of the image
-#                    width so badges look the same size across screenshots
-#                    (e.g. 24px @936px wide, 56px @2240px wide).
+#   --radius N       Circle radius in px. Default is rounded from 2.5% of the
+#                    image width, with a 12px minimum.
 #   --color HEX      Circle fill color (default: #d1242f, GitHub danger red).
 #   --text-color HEX Number color (default: #ffffff).
 #   --width N        Override image width if auto-detection fails.
 #   --height N       Override image height if auto-detection fails.
 #   --grid           Don't write the final file. Instead render a coordinate-grid
-#                    preview so you can read off the right --x/--y, then re-run
-#                    without --grid. (Preview only; nothing is written to the repo.)
+#                    preview so you can choose --x/--y, then re-run without --grid.
+#                    Keep TMPDIR outside the repo to keep preview files out.
 #   --no-preview     Skip rendering the verification PNG preview.
 #
 # Output:
-#   Prints the path to the written SVG and, when a renderer is available, the path
-#   to a PNG preview (in a temp dir) you can open/view to verify placement.
+#   Prints the path to the written SVG and, when previews are enabled and rendering
+#   succeeds, the path to a PNG preview (in a temp dir) to verify placement.
 #
 # Usage examples:
-#   # 1) Find coordinates first (preview only, writes nothing to the repo):
+#   # 1) Find coordinates first (preview only; keep TMPDIR outside the repo):
 #   bash create-svg-badge.sh --image chap/assets/app-foo.webp --x 0 --y 0 --number 1 --grid
 #
 #   # 2) Generate the badged SVG once you know where the circle goes:
@@ -115,9 +114,8 @@ fi
 
 # --- Default radius scales with image width ----------------------------------
 # Badges should render at a consistent on-screen size no matter the screenshot
-# resolution. README images are scaled to the column width, so anchoring the
-# radius to 2.5% of the image width keeps every badge visually the same diameter
-# (e.g. 24px on a 936px-wide capture, 56px on a 2240px-wide capture). Override
+# resolution. The default radius is rounded from 2.5% of image width with a
+# 12px minimum, so widths below 480px do not scale proportionally. Override
 # with --radius for a one-off.
 if [ -z "$RADIUS" ]; then
   RADIUS="$(awk "BEGIN{r=$WIDTH*0.025; if(r<12)r=12; printf \"%d\", r+0.5}")"
@@ -146,7 +144,7 @@ render_preview() {
   return 2
 }
 
-# --- Grid mode: preview coordinates, write nothing to the repo ---------------
+# --- Grid mode: preview coordinates without writing the final SVG ------------
 if [ "$GRID" -eq 1 ]; then
   grid_svg="$TMPDIR_OUT/grid.svg"
   {

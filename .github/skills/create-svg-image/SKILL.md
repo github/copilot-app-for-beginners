@@ -40,35 +40,37 @@ longer editable text — prefer the SVG.)
 
 [`sample_codes/create-svg-badge.sh`](sample_codes/create-svg-badge.sh) does the
 whole job: detects the image size and mime type, base64-encodes the raster, writes
-the SVG, validates it with `xmllint` when available, and renders a PNG preview
-when a renderer is available and previews are enabled.
+the SVG, validates it with `xmllint` when available, and attempts to render a PNG
+preview when previews are enabled.
 
 ```bash
 # Required: --image, --x, --y, --number
 bash .github/skills/create-svg-image/sample_codes/create-svg-badge.sh \
   --image 02-sessions-worktrees-context/assets/app-create-from-icon.webp \
   --x 710 --y 72 --number 1
-# -> writes assets/app-create-from-icon-step1.svg and prints a PREVIEW png path
+# -> writes 02-sessions-worktrees-context/assets/app-create-from-icon-step1.svg
+# -> prints a PREVIEW PNG path when rendering succeeds
 ```
 
-Useful options: `--radius` (defaults to ~2.5% of the image width so badges stay a
-consistent on-screen size, see below), `--color "#d1242f"` (GitHub danger red),
-`--out PATH`, `--grid` (coordinate finder, below), `--no-preview`.
+Useful options: `--radius` (defaults to rounded 2.5% of the image width with a
+12px minimum, see below), `--color "#d1242f"` (GitHub danger red), `--out PATH`,
+`--grid` (coordinate finder, below), `--no-preview`.
 
 ## Workflow
 
 1. **Find the circle coordinates** if the caller gave an approximate spot ("left of
    the Create from icon") rather than exact pixels. Run the script in `--grid`
-   mode, which overlays a labeled coordinate grid on the image and renders a
-   preview **without writing anything to the repo**:
+   mode to overlay a labeled coordinate grid without writing the final SVG;
+   keep `TMPDIR` outside the repo so its preview files also stay outside it:
 
    ```bash
    bash .github/skills/create-svg-image/sample_codes/create-svg-badge.sh \
      --image <path> --number 1 --grid
    ```
 
-   View the printed `GRID_PREVIEW` PNG, read the green (X) and magenta (Y) labels
-   to pick the target pixel, then continue. Coordinates are in the image's native
+   View the printed `GRID_PREVIEW` PNG, or open `GRID_SVG` when only that path
+   is printed. Read the green (X) and magenta (Y) labels to pick the target pixel,
+   then continue. Coordinates are in the image's native
    pixel space (the SVG `viewBox` equals the image's pixel dimensions).
 
 2. **Generate the badged SVG** with the chosen `--x`, `--y`, and `--number`:
@@ -78,10 +80,12 @@ consistent on-screen size, see below), `--color "#d1242f"` (GitHub danger red),
      --image <path> --x <N> --y <N> --number <N>
    ```
 
-3. **Verify by viewing the preview.** Open the printed `PREVIEW` PNG with the image
-   view tool and confirm the circle sits where the caller wanted. Note: macOS
-   `qlmanage` pads the preview to a square canvas — only the top strip (the image's
-   real height) is the actual image; the white area below is padding, not output.
+3. **Verify by viewing the preview.** When a PNG path is printed as `PREVIEW`,
+   open it with the image view tool and confirm the circle sits where the caller
+   wanted. If no PNG path is printed, placement has not been visually verified.
+   Note: macOS `qlmanage` pads the preview to a square canvas — only the top strip
+   (the image's real height) is the actual image; the white area below is padding,
+   not output.
 
 4. **Adjust if needed.** Nudge by re-running with new values: smaller `--x` moves
    the circle left, larger `--x` right; `--y` moves it up/down; `--radius` resizes
@@ -103,21 +107,18 @@ consistent on-screen size, see below), `--color "#d1242f"` (GitHub danger red),
   input even though the README now points at the `.svg`.
 - Default badge style: solid GitHub danger red `#d1242f`, white number, thin white
   outline so it reads on light or dark screenshots.
-- **Keep the badge diameter consistent across every generated SVG.** The radius
-  defaults to **~2.5% of the image width** (the white outline and number scale with
-  it). Because GitHub scales each screenshot to the README column width, this makes
-  every badge render at the same apparent size regardless of the capture's
-  resolution. This is why a `radius 24` badge on a 936px-wide capture and a
-  `radius 56` badge on a 2240px-wide capture look identical. Only pass `--radius`
-  for a deliberate one-off; otherwise let the default keep things uniform.
+- **Keep the badge diameter consistent across generated SVGs.** The default
+  radius is rounded from **2.5% of the image width**, with a **12px minimum**;
+  images narrower than 480px do not scale proportionally. Only pass `--radius`
+  for a deliberate one-off; otherwise use the default.
 - One circle per file matches the required inputs (image + one location + one
   number). For a multi-step figure, either generate separate `-step1`, `-step2`
   files or hand-add extra `<circle>`/`<text>` pairs to the SVG.
 
 ## Safety and Notes
 
-- Renders previews to a temp dir (`$TMPDIR/create-svg-badge`), never into the repo.
-- `--grid` writes nothing to the repo; it is purely a coordinate-finding preview.
+- Previews use `${TMPDIR:-/tmp}/create-svg-badge`; keep `TMPDIR` outside the
+  repo so derived preview files stay outside it.
 - Screenshots may contain account names, private repo names, or paths — describe
   the UI generically and don't surface private data when reporting placement.
 
