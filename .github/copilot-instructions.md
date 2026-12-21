@@ -6,6 +6,10 @@ This is a beginner course repo for the GitHub Copilot app. The canonical sample 
 
 Do not edit chapter README files unless the user asks for chapter content changes. Keep changes small and beginner-readable.
 
+## Agentic workflows
+
+To update gh-aw actions, align `.github/aw/actions-lock.json` with the selected release and recompile both updater workflows with the matching gh-aw compiler and action tag.
+
 ## Sample app
 
 `samples/book-app-web` is a Vite, React, TypeScript, and Vitest app. It has no backend, database, or external API. Do not add those.
